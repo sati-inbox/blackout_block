@@ -1,0 +1,21 @@
+{
+  "name": "blackout-block-3d",
+  "version": "1.2.0",
+  "description": "Blackout Block 3D - first-person survival horror (Capacitor Android build)",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "apk": "node scripts/setup.js --build",
+    "sync": "npx cap sync android",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  },
+  "author": "Rakshit Sati"
+}

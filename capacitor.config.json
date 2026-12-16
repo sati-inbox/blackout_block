@@ -1,0 +1,17 @@
+{
+  "appId": "com.blackoutblock.game",
+  "appName": "Blackout Block 3D",
+  "webDir": "www",
+  "backgroundColor": "#050607",
+  "android": {
+    "backgroundColor": "#050607",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK",
+      "backgroundColor": "#050607"
+    }
+  }
+}
