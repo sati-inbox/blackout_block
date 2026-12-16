@@ -116,6 +116,44 @@ input[type=range]{touch-action:auto;width:130px;accent-color:#3ee0c4}
 .fine{font-size:10px;color:#4c5b5e;letter-spacing:1px;text-align:center}
 #fuz{margin-top:6px;color:var(--tl);letter-spacing:2px}
 #clock{padding:5px 10px;border-radius:6px;background:var(--glass);border:1px solid var(--line);margin-left:-10px}
+/* ===== v1.3 responsive + modern UI: every size scales with --k (set from screen size in JS) ===== */
+:root{--k:1;--g:calc(14px*var(--k));--b1:calc(84px*var(--k));--b2:calc(70px*var(--k));--b3:calc(58px*var(--k));--ui:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+body{font-family:var(--ui)}
+#clock,#bpm,#shift span,#bat,.chips,.srow b,.stp b,.sl b,.tag,.credit,.fine{font-family:var(--mono)}
+#top{left:calc(var(--sl) + var(--g));right:calc(var(--sr) + var(--g));top:calc(var(--sa) + var(--g)*.8)}
+#clock{font-size:calc(24px*var(--k));margin-left:0;padding:calc(5px*var(--k)) calc(11px*var(--k));border-radius:calc(9px*var(--k));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#shift{width:min(32vw,calc(150px*var(--k)))}#shift span{font-size:calc(9px*var(--k))}
+#bpmbox canvas{width:calc(110px*var(--k));height:calc(32px*var(--k))}#bpm{font-size:calc(24px*var(--k))}#bpmbox small{font-size:calc(9px*var(--k))}
+#mm{width:calc(122px*var(--k));height:calc(92px*var(--k));left:calc(var(--sl) + var(--g));top:calc(var(--sa) + var(--g)*.8 + 46px*var(--k));border-radius:calc(10px*var(--k))}
+#bat{left:calc(var(--sl) + var(--g));top:calc(var(--sa) + var(--g)*.8 + 146px*var(--k));width:calc(122px*var(--k));font-size:calc(9px*var(--k))}
+#fuz{font-size:calc(10px*var(--k))}
+#bPause{width:calc(40px*var(--k));height:calc(40px*var(--k));right:calc(var(--sr) + var(--g));top:calc(var(--sa) + var(--g)*.8 + 64px*var(--k))}
+.gb{background:linear-gradient(180deg,rgba(28,42,46,.72),rgba(8,15,17,.72));border:1px solid rgba(255,255,255,.16)}
+.gb svg{width:calc(24px*var(--k));height:calc(24px*var(--k))}.gb em{font-size:calc(8.5px*var(--k))}.gb b{font-size:calc(11px*var(--k));top:2px;right:calc(6px*var(--k))}
+#bBreath{width:var(--b1);height:var(--b1);right:calc(var(--sr) + var(--g));bottom:calc(var(--sb) + var(--g))}
+#bHide{width:var(--b2);height:var(--b2);right:calc(var(--sr) + var(--g) + var(--b1) + var(--g)*.6);bottom:calc(var(--sb) + var(--g) + (var(--b1) - var(--b2))/2)}
+#bLight{width:var(--b2);height:var(--b2);right:calc(var(--sr) + var(--g) + (var(--b1) - var(--b2))/2);bottom:calc(var(--sb) + var(--g)*1.6 + var(--b1))}
+#tools{left:auto;transform:none;right:calc(var(--sr) + var(--g));bottom:calc(var(--sb) + var(--g)*2.2 + var(--b1) + var(--b2));gap:calc(8px*var(--k))}
+#tools .sq{width:var(--b3);height:var(--b3);border-radius:calc(15px*var(--k))}
+#stick{width:calc(110px*var(--k));height:calc(110px*var(--k));left:calc(var(--sl) + var(--g)*1.5);bottom:calc(var(--sb) + var(--g))}
+#stick i{width:calc(40px*var(--k));height:calc(40px*var(--k));left:calc(35px*var(--k));top:calc(35px*var(--k))}
+#bSprint,#bCrouch{width:var(--b3);height:var(--b3);bottom:calc(var(--sb) + var(--g)*2 + 110px*var(--k))}
+#bSprint{left:calc(var(--sl) + var(--g))}#bCrouch{left:calc(var(--sl) + var(--g)*1.6 + var(--b3))}
+#stam{left:calc(var(--sl) + var(--g));bottom:calc(var(--sb) + var(--g)*2.6 + 110px*var(--k) + var(--b3));width:calc(var(--b3)*2 + var(--g)*.6)}
+#toast{top:calc(var(--sa) + 96px*var(--k));left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:86vw;padding:calc(8px*var(--k)) calc(18px*var(--k));border-radius:999px;font-size:calc(12px*var(--k));letter-spacing:calc(2px*var(--k));background:rgba(5,10,12,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
+#toast.bad{border-color:rgba(255,48,64,.55)}#toast.good{border-color:rgba(62,224,196,.55)}
+/* screens: scroll on touch, scale to the phone, modern look */
+.scr{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(18px*var(--k)) calc(18px*var(--k)) calc(18px*var(--k) + var(--sb))}
+.scr *{touch-action:pan-y}.scr button{touch-action:manipulation}.scr input[type=range]{touch-action:auto}
+.scr>*{zoom:var(--k)}
+h1{font-size:clamp(30px,11vmin,60px);letter-spacing:.16em;font-weight:800;text-shadow:none;background:linear-gradient(180deg,#fff 20%,#7fe9d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(62,224,196,.35))}
+.go{border-radius:12px;font-family:var(--ui);font-weight:600;border:1px solid rgba(255,255,255,.18);color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#start{background:linear-gradient(180deg,#63f1d8,#2fbfa8);color:#04201b;border:none;font-weight:800;box-shadow:0 8px 30px rgba(62,224,196,.35)}
+.go.dif{border-color:rgba(255,255,255,.12);color:var(--dim)}
+.panel{border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.tag{padding:5px 14px;border-radius:999px;border:1px solid rgba(62,224,196,.35);color:var(--tl);background:rgba(62,224,196,.07)}
+.chips span{border-radius:999px}
+
 .set{justify-content:center}.set button{min-width:44px}#pHap,#pQ{min-width:150px}#sV{min-width:32px}
 </style>
 <script src="three.min.js"></script>
@@ -138,7 +176,7 @@ input[type=range]{touch-action:auto;width:130px;accent-color:#3ee0c4}
   <div class="hero"><div class="tag">SURVIVAL HORROR</div><h1>BLACKOUT<br>BLOCK</h1><div class="sub">The power is out. Something tall is hunting your floor.</div><div class="chips" id="prof"></div><div class="by">A GAME BY <b>RAKSHIT SATI</b></div></div>
   <div class="acts"><button class="go" id="start">ENTER</button><div class="row2"><button class="go sm" id="mSet">SETTINGS</button><button class="go sm" id="mAbout">ABOUT</button></div><button class="go dif" data-p="DIFFICULTY: "></button></div>
  </div>
- <div class="credit">&copy; 2026 RAKSHIT SATI &middot; V1.2.0</div>
+ <div class="credit">&copy; 2026 RAKSHIT SATI &middot; V1.3.0</div>
 </div>
 <div id="pause" class="scr hid"><h2 class="ttl">PAUSED</h2><button class="go" id="pResume">RESUME</button><button class="go" id="pRestart">RESTART</button><button class="go" id="pSet">SETTINGS</button><button class="go" id="pMenu">QUIT TO MENU</button></div>
 <div id="settings" class="scr hid"><h2 class="ttl">SETTINGS</h2><div class="panel">
@@ -155,7 +193,7 @@ input[type=range]{touch-action:auto;width:130px;accent-color:#3ee0c4}
  <h3>HOW TO PLAY</h3><div class="ctl"><b>MOVE</b><span>Left thumb or WASD</span><b>LOOK</b><span>Right thumb or arrow keys</span><b>SPRINT / CROUCH</b><span>Sprint drains stamina, crouch is quiet</span><b>LIGHT</b><span>Shows the way, drains battery, draws the hunter</span><b>HIDE / BREATH</b><span>Closets and held breath when your heart races</span><b>GOAL</b><span>Collect every fuse, then reach the green EXIT</span></div>
  <h3>FEATURES</h3><ul><li>Hunter AI that learns how you play</li><li>Three hunter types: Stalker, Rusher and Listener</li><li>A building that shifts every minute</li><li>Heartbeat, stamina and flashlight battery systems</li><li>Shoe, flare and voice decoys</li></ul>
  <h3>REMARKS FROM THE DEVELOPER</h3><p class="note">I made this game to put the player in the middle of a real chase, where every light, footstep and heartbeat matters. It is built from scratch with Three.js and packaged for Android with Capacitor. Thank you for playing. Feedback and bug reports help me make it better.<br>- Rakshit Sati</p>
- <small class="fine">Three.js &middot; Capacitor &middot; v1.2.0<br>&copy; 2026 Rakshit Sati. All rights reserved.</small></div>
+ <small class="fine">Three.js &middot; Capacitor &middot; v1.3.0<br>&copy; 2026 Rakshit Sati. All rights reserved.</small></div>
  <button class="go" id="abBack">BACK</button></div>
 <div id="end" class="scr hid"><h2 id="endt"></h2><p id="endm"></p><p id="adapt"></p><button class="go" id="again">TRY AGAIN</button><button class="go" id="eMenu">MAIN MENU</button></div>
 <script>
@@ -163,7 +201,7 @@ input[type=range]{touch-action:auto;width:130px;accent-color:#3ee0c4}
 const $=id=>document.getElementById(id),cv=$('g'),ecg=$('ecg'),ex=ecg.getContext('2d');
 const TL=360,T=48,CW=12,CH=9,S=5,GW=CW*S+1,GH=CH*S+1,TAU=Math.PI*2,D4=[[1,0],[-1,0],[0,1],[0,-1]],U=1/24,WH=2.6;
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=n=>Math.random()*n|0,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b,c,d)=>Math.hypot(a-c,b-d);
-let W,HH,P,H,G,grid,doorAt,PS,closets,props,EXIT,pitch=0,prof={closet:0,light:0,rounds:0,best:0,sens:1,hap:1,hq:1,diff:1,vol:.85,amb:1};
+let kk=1,W,HH,P,H,G,grid,doorAt,PS,closets,props,EXIT,pitch=0,prof={closet:0,light:0,rounds:0,best:0,sens:1,hap:1,hq:1,diff:1,vol:.85,amb:1};
 try{Object.assign(prof,JSON.parse(localStorage.getItem('bb3_p')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('bb3_p',JSON.stringify(prof))}catch(e){}};
 try{Capacitor.Plugins.StatusBar.hide()}catch(e){}
@@ -173,7 +211,7 @@ cam.rotation.order='YXZ';scene.add(cam);scene.background=new THREE.Color(0x03080
 const amb=new THREE.AmbientLight(0x2a4254,.8);scene.add(amb);
 const spot=new THREE.SpotLight(0xffd9a0,2.6,22,.5,.55,1.4),glow=new THREE.PointLight(0x88aaa0,.45,7),flareL=new THREE.PointLight(0xff6a30,0,70,1.2);
 cam.add(spot);cam.add(spot.target);spot.shadow.mapSize.set(512,512);spot.shadow.camera.near=.1;spot.shadow.bias=-.0006;spot.target.position.set(0,0,-5);cam.add(glow);scene.add(flareL);
-function resize(){W=innerWidth;HH=innerHeight;ren.setPixelRatio(prof.hq===0?1:Math.min(devicePixelRatio||1,1.75));ren.setSize(W,HH,false);const shOn=prof.hq!==0;if(spot.castShadow!==shOn){spot.castShadow=shOn;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}cam.aspect=W/HH;cam.updateProjectionMatrix()}
+function resize(){W=innerWidth;HH=innerHeight;ren.setPixelRatio(prof.hq===0?1:Math.min(devicePixelRatio||1,1.75));ren.setSize(W,HH,false);kk=cl((W>HH?HH:W)/430,.6,1.2);document.documentElement.style.setProperty("--k",kk.toFixed(3));const shOn=prof.hq!==0;if(spot.castShadow!==shOn){spot.castShadow=shOn;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}cam.aspect=W/HH;cam.updateProjectionMatrix()}
 ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.25;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;addEventListener('resize',resize);resize();
 function tex(w,fn,rx,ry){const c=document.createElement('canvas');c.width=c.height=w;fn(c.getContext('2d'),w);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ren.capabilities.getMaxAnisotropy();t.repeat.set(rx,ry);return t}
 const wallT=tex(256,(g,w)=>{const gr=g.createLinearGradient(0,0,0,w);gr.addColorStop(0,'#3d4a4d');gr.addColorStop(.78,'#364245');gr.addColorStop(.8,'#202a2c');gr.addColorStop(1,'#1a2224');g.fillStyle=gr;g.fillRect(0,0,w,w);for(let i=0;i<1800;i++){g.fillStyle=Math.random()<.5?'rgba(0,0,0,.05)':'rgba(255,255,255,.03)';g.fillRect(Math.random()*w,Math.random()*w,2,2)}g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,w*.78,w,2)},1,1);
@@ -406,8 +444,8 @@ function render(dt){fx(dt,G.st||0);reds.forEach(l=>l.intensity=Math.random()>.08
  ren.render(scene,cam)}
 /* ---------- input ---------- */
 let sid=null,so={x:0,y:0},lid=null,lo={x:0,y:0};const zl=$('zl'),zr=$('zr'),stick=$('stick'),knob=$('knob');
-zl.addEventListener('pointerdown',e=>{if(sid!==null)return;sid=e.pointerId;zl.setPointerCapture(e.pointerId);so={x:e.clientX,y:e.clientY};stick.style.bottom='auto';stick.style.left=so.x-55+'px';stick.style.top=so.y-55+'px';stick.classList.add('on')});
-zl.addEventListener('pointermove',e=>{if(e.pointerId!==sid)return;let dx_=e.clientX-so.x,dy_=e.clientY-so.y;const m=Math.hypot(dx_,dy_),R=55,c=Math.min(m,R);if(m>0){dx_=dx_/m*c;dy_=dy_/m*c}mv={x:dx_/R,y:dy_/R};knob.style.transform=`translate(${dx_}px,${dy_}px)`});
+zl.addEventListener('pointerdown',e=>{if(sid!==null)return;sid=e.pointerId;zl.setPointerCapture(e.pointerId);so={x:e.clientX,y:e.clientY};stick.style.bottom='auto';stick.style.left=so.x-55*kk+'px';stick.style.top=so.y-55*kk+'px';stick.classList.add('on')});
+zl.addEventListener('pointermove',e=>{if(e.pointerId!==sid)return;let dx_=e.clientX-so.x,dy_=e.clientY-so.y;const m=Math.hypot(dx_,dy_),R=55*kk,c=Math.min(m,R);if(m>0){dx_=dx_/m*c;dy_=dy_/m*c}mv={x:dx_/R,y:dy_/R};knob.style.transform=`translate(${dx_}px,${dy_}px)`});
 const up=e=>{if(e.pointerId!==sid)return;sid=null;mv={x:0,y:0};stick.classList.remove('on');stick.style.left=stick.style.top=stick.style.bottom='';knob.style.transform=''};zl.addEventListener('pointerup',up);zl.addEventListener('pointercancel',up);
 zr.addEventListener('pointerdown',e=>{if(lid!==null)return;lid=e.pointerId;zr.setPointerCapture(e.pointerId);lo={x:e.clientX,y:e.clientY}});
 zr.addEventListener('pointermove',e=>{if(e.pointerId!==lid||!P)return;P.a+=(e.clientX-lo.x)*.0058*prof.sens;pitch=cl(pitch-(e.clientY-lo.y)*.004*prof.sens,-.8,.8);lo={x:e.clientX,y:e.clientY}});
